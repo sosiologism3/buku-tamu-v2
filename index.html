@@ -107,6 +107,19 @@
           btn.innerText = "Kirim & Catat Kehadiran";
         }
       })
+        .then(result => {
+        if(result.sukses) {
+          alert("Terima kasih! Kehadiran Anda telah tercatat.");
+          document.getElementById('formTamu').reset();
+          btn.disabled = false;
+          btn.innerText = "Kirim & Catat Kehadiran";
+        } else {
+          // === TAMBAHKAN BLOK ELSE INI ===
+          alert("Gagal menyimpan: " + result.pesan);
+          btn.disabled = false;
+          btn.innerText = "Kirim & Catat Kehadiran";
+        }
+      })
       .catch(error => {
         alert("Terjadi kesalahan jaringan.");
         btn.disabled = false;
